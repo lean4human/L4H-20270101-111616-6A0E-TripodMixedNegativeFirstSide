@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "as does $W_{-1,1,1}(q)$.",
+      "id": "mixed-negative-first",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ed6661288367bdfa1c5f8cc541b36d560f3f09aa",
+  "reading": {
+    "en": {
+      "contribution": "Verify the full formula or coefficient assertion supplied by the authors for this signed family.",
+      "credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+      "motivation": "The source compares formal power series for tripods after changing signs in their denominators.",
+      "statement": "Every coefficient of $W_{-1,1,1}(q)$ is nonnegative.",
+      "title": "Nonnegativity with only the first mixed-center branch negative"
+    },
+    "zh": {
+      "contribution": "形式核验作者给出的带符号级数恒等式或系数断言。",
+      "credit": "本命题由 George E. Andrews 与 Mohamed El Bachraoui 提出。",
+      "motivation": "原文比较改变分母符号后的三叉分拆形式级数。",
+      "statement": "$W_{-1,1,1}(q)$ 的每一项系数均非负。",
+      "title": "仅第一条混合中心分支为负号时的非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-111616-6A0E-TripodMixedNegativeFirstSide",
+  "review_scope": {
+    "boundary_cases": "This case needs its own evaluation since swapping the two mixed-center branches changes the expression.",
+    "correspondence": {
+      "conclusion": "Every coefficient of $W_{-1,1,1}(q)$ is nonnegative.",
+      "correspondence": "This case needs its own evaluation since swapping the two mixed-center branches changes the expression.",
+      "definitions": "Use formal series over the integers, with $(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j)$ and the coefficientwise infinite version. All signs are in $\\{1,-1\\}$. The ordinary family is $F_{a,b,c}=\\sum_{m,n\\ge0}q^{m+n}/((aq;q)_m(bq;q)_n(cq^{m+n+1};q)_\\infty)$. The even and mixed families are obtained by replacing the denominator in this expression by $(aq^2;q^2)_m(bq^2;q^2)_n(cq^{2m+2n+1};q^2)_\\infty$ and the numerator by $q^{2m+2n}$ and $q^{m+2n}$, respectively.",
+      "hypotheses": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+      "reviewer": "site-review-0Bi8ihYoQwQ2L1pRf88Kfg4-UImPaesSQFEj7IspGiI",
+      "scope": "All quantifiers in the source passage are preserved, including lower bounds on degrees and parity restrictions.",
+      "source_statement": "Every coefficient of $W_{-1,1,1}(q)$ is nonnegative."
+    },
+    "dependencies": "The target imports Mathlib's integer formal power series. All infinite source expressions are read at each coefficient degree by a finite sum and product.",
+    "domains": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+    "nonvacuity": "The constant coefficient of each of the three signed families is one. The stated finite computations reproduce the first eight coefficients.",
+    "preparer": "site-publication-ed6661288367bdfa1c5f8cc541b36d560f3f09aa",
+    "reviewer": "site-review-0Bi8ihYoQwQ2L1pRf88Kfg4-UImPaesSQFEj7IspGiI",
+    "source_sha256": "d6d594314d3f893b16eef859eac5daf9ae9092ec0f4f107591c36d1ab49cddad",
+    "target_digest": "a599e4a3afbeb28781afa4436a5c2c78440ed443a1f1e499716a2c0a3a18598a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 3, page 10, Theorem 3.5, negative first branch",
+    "path": "README.md",
+    "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+    "revision": "ed6661288367bdfa1c5f8cc541b36d560f3f09aa",
+    "sha256": "d6d594314d3f893b16eef859eac5daf9ae9092ec0f4f107591c36d1ab49cddad"
+  },
+  "source_digest": "d6d594314d3f893b16eef859eac5daf9ae9092ec0f4f107591c36d1ab49cddad",
+  "sources": {
+    "README.md": {
+      "sha256": "d6d594314d3f893b16eef859eac5daf9ae9092ec0f4f107591c36d1ab49cddad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- In degree t the inverse of 1 - sign * X^step contributes sign^(t/step)\nexactly when step divides t. All steps used below are positive. -/\nnoncomputable def tripodGeometric (sign : ℤ) (step : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if step ∣ t then sign ^ (t / step) else 0\n\n/-- Truncate the formal series past the requested degree. base is the\nside-factor spacing; leftWeight and rightWeight govern the leading monomial. -/\nnoncomputable def tripodTrunc (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : PowerSeries ℤ :=\n  ∑ m ∈ Finset.range (degree + 1), ∑ n ∈ Finset.range (degree + 1),\n    (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * m + rightWeight * n) *\n    (∏ j ∈ Finset.range m, tripodGeometric a (base * (j + 1))) *\n    (∏ j ∈ Finset.range n, tripodGeometric b (base * (j + 1))) *\n    (∏ j ∈ Finset.range (degree + 1), tripodGeometric c (base * (m + n + j) + 1))\n\nnoncomputable def tripodCoeff (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree (tripodTrunc base leftWeight rightWeight a b c degree)\n\nnoncomputable def tripodWeightedCoeff (base leftWeight rightWeight productStep : ℕ)\n    (a b c : ℤ) (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree\n    ((∏ j ∈ Finset.range (degree + 1),\n      (1 - (PowerSeries.X : PowerSeries ℤ) ^ (productStep * (j + 1)))) *\n      tripodTrunc base leftWeight rightWeight a b c degree)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 ≤ tripodCoeff 2 1 2 (-1) 1 1 n\n",
+    "state": "preparing",
+    "target_digest": "a599e4a3afbeb28781afa4436a5c2c78440ed443a1f1e499716a2c0a3a18598a"
+  },
+  "target_id": "proposition"
+}

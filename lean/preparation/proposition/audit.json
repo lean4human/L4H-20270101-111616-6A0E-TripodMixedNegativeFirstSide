@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The proof sums the second side first and pairs the finite minus factors to leave positive geometric factors. The leading term is one.",
+      "clause": "mixed-negative-first",
+      "conclusion": "The coefficient is always a nonnegative integer for that fixed sign configuration.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "The defining double sum is locally finite. Geometric expansion and the cited product rearrangements use units with constant term one.",
+      "hypotheses": "The fixed sign choices and any stated positive branch or tower condition apply to the coefficientwise formal integer series.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "Every degree in the mixed family with only the first branch sign negative.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The stated coefficient comparison keeps the source's full degree range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7439efa8f1f0e4a563ec2858aff3f8eb4fd1bebedd2d73799e2f860f23b1be27",
+  "repository": "lean4human/L4H-20270101-111616-6A0E-TripodMixedNegativeFirstSide",
+  "reviewer_operation": "site-review-0Bi8ihYoQwQ2L1pRf88Kfg4-UImPaesSQFEj7IspGiI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns every degree in the mixed family with only the first branch sign negative. The coefficient is always a nonnegative integer for that fixed sign configuration. The proof sums the second side first and pairs the finite minus factors to leave positive geometric factors. The leading term is one. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "d6d594314d3f893b16eef859eac5daf9ae9092ec0f4f107591c36d1ab49cddad",
+  "target_id": "proposition"
+}
