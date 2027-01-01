@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-111616-6A0E-TripodMixedNegativeFirstSide",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a599e4a3afbeb28781afa4436a5c2c78440ed443a1f1e499716a2c0a3a18598a",
+      "source": {
+        "revision": "ed6661288367bdfa1c5f8cc541b36d560f3f09aa",
+        "path": "README.md",
+        "sha256": "d6d594314d3f893b16eef859eac5daf9ae9092ec0f4f107591c36d1ab49cddad",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 10, Theorem 3.5, negative first branch",
+        "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every coefficient of $W_{-1,1,1}(q)$ is nonnegative.",
+          "title": "Nonnegativity with only the first mixed-center branch negative",
+          "value": "Verify the full formula or coefficient assertion supplied by the authors for this signed family."
+        },
+        "zh": {
+          "statement": "$W_{-1,1,1}(q)$ 的每一项系数均非负。",
+          "title": "仅第一条混合中心分支为负号时的非负性",
+          "value": "形式核验作者给出的带符号级数恒等式或系数断言。"
+        }
+      }
+    }
+  }
 }
